@@ -68,7 +68,10 @@ public final class BridgerScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics, mouseX, mouseY, delta);
+        // Use a solid background: renderBackground() invokes Minecraft's blur pass,
+        // which can crash on 1.21.11 when another screen effect already blurred this frame.
+        graphics.fill(0, 0, this.width, this.height, 0xFF090711);
+
         int panelLeft = this.width / 2 - 160;
         int panelTop = Math.max(24, this.height / 2 - 128);
         graphics.fill(panelLeft, panelTop, panelLeft + 320, panelTop + 250, PANEL);
