@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "zenx_autobridger",
+  "version": "${version}",
+  "name": "ZENX Auto Bridger",
+  "description": "A configurable bridging practice mod with a compact in-game mode menu.",
+  "authors": ["HORIZONEMC"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.zenx.autobridger.ZenxAutoBridgerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
